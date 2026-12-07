@@ -3,7 +3,8 @@
 <head>
 <!-- ═══ ESTADO ═══
 herramienta : Landing Ubicquia CHILE — tour cinemático de entrada (variante país)
-version     : v3-CL (anterior: v2-CL, cortes secos entre arquitecturas)
+version     : v3.1-CL (anterior: v3-CL) · el sello «★ CHILE» se ubica bajo el borde
+              inferior real del wordmark (antes offset fijo: lo pisaba en pantallas bajas)
 alcance     : el recorrido ya no nombra ciudades ni regiones: baja por los siete
               hitos geográficos que identifican al país, del desierto de Atacama al
               Cabo de Hornos. Los puntos de red quedan encendidos como capa fija —
@@ -823,7 +824,8 @@ window.addEventListener('error',ev=>{
   if(b.style.display!=='block'){ b.textContent='Error en la página: '+(ev.message||'desconocido'); b.style.display='block'; }
 });
 /* arranque expuesto: la intro Fourier decide cuándo llamar boot() (ver script FOURIER-INTRO) */
-window.__introTag=function(){ const t=document.getElementById('introTag'); if(t) t.classList.add('on'); };
+window.__introTag=function(y){ const t=document.getElementById('introTag'); if(!t) return;
+  if(typeof y==='number' && isFinite(y)) t.style.top=y+'px'; t.classList.add('on'); };
 window.__bootTour=function(){ if(window.__tourStarted) return; window.__tourStarted=true;
   const t=document.getElementById('introTag');
   if(t){ t.classList.remove('on'); setTimeout(function(){ t.remove(); }, 900); }
@@ -971,7 +973,10 @@ function runIntro(){
   }
   function finish(){ if(fading) return; fading=true; phase="done";
     const stage=document.getElementById('stage');
-    if(window.__introTag) window.__introTag();        // revela «★ CHILE» bajo el wordmark
+    if(window.__introTag){                            // revela «★ CHILE» bajo el borde real del wordmark (incluye la cola de la q)
+      const bh = bbox ? (bbox.mxy-bbox.mny)*scale : 0;
+      window.__introTag(bh ? Math.min(H-20, H/2 + bh/2 + Math.max(24, H*0.05)) : undefined);
+    }
     ov.style.transition="opacity .9s ease, transform .9s ease";
     setTimeout(()=>{                        // freeze breve del wordmark nítido, luego disuelve
       if(stage){ stage.style.transition="opacity .9s ease"; stage.style.opacity="0"; }
