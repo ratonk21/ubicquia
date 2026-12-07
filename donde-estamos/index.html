@@ -1,6 +1,8 @@
 <!doctype html>
 <!-- ═══ ESTADO ═══
-herramienta : Municipios LATAM — Diseño A (grid con filtros)
+herramienta : Municipios LATAM — Diseño A (grid con filtros) · ruta /donde-estamos/
+flujo       : /  →  /quienes-somos/  →  /donde-estamos/ (esta) → contacto /quienes-somos/#equipo
+v5.1        : 2026-12-07 · navegación del sitio en header y cierre (las piezas del grid siguen sin enlace); motor y bloque M intactos
 version     : v5 (anterior: v4) — hermano: Diseño B, muro
 motor       : groupByCountry · stats · initials · imgTag · flagTag · attachFallback — byte-idéntico v1→v5
 ultima      : 2026-12-07 · v5 +3 Colombia (Manizales, Santiago de Cali, Cogua) en M, tras Pereira
@@ -13,7 +15,7 @@ pendientes  : export PNG del mural · orden manual · versión bilingüe
 ═══ -->
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Municipios LATAM · grid</title>
+<title>Ubicquia® — Dónde estamos</title>
 <meta name="description" content="Grid de emblemas municipales LATAM con bandera por país.">
 <style>
 :root{--ubi-navy:#1E2445;--ubi-blue:#22B0E1;--ubi-gray:#EEF0F5;--ubi-deep:#464D63;--ubi-gray2:#99A0B4;--ubi-lime:#AECC53;--ubi-surface:#fff;--ubi-line:rgba(30,36,69,.10);--ubi-pad:clamp(16px,5vw,48px)}
@@ -49,14 +51,26 @@ main{padding-block:22px 40px}
 .rg{font-size:10.5px;color:var(--ubi-gray2);font-weight:700}
 .empty{padding:34px;text-align:center;color:var(--ubi-gray2);font-size:13px;font-weight:700}
 footer{font-size:11.5px;padding-block:16px;opacity:.75}
+a.wm{color:#fff;text-decoration:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-size:12px;font-weight:800;color:rgba(255,255,255,.8);text-decoration:none;padding:6px 10px;border-radius:999px}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.10)}
+.nav a.on{color:var(--ubi-blue)}
+.next{background:var(--ubi-surface);border-top:1px solid var(--ubi-line)}
+.next .container{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:20px}
+.next p{margin:0;font-size:13px;color:var(--ubi-deep);flex:1 1 240px}
+.next a{font-size:12.5px;font-weight:800;text-decoration:none;border-radius:999px;padding:10px 18px}
+.next .go{background:var(--ubi-blue);color:var(--ubi-navy)}
+.next .alt{color:var(--ubi-navy);border:1px solid var(--ubi-line)}
 footer .container{display:flex;gap:12px;flex-wrap:wrap}
 @media print{body{background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .ctrl,.btn{display:none}.grid{grid-template-columns:repeat(5,1fr);gap:8px}
+ .ctrl,.btn,.nav,.next{display:none}.grid{grid-template-columns:repeat(5,1fr);gap:8px}
  .card{break-inside:avoid;box-shadow:none}}
 </style></head><body>
 <header class="band band--navy"><div class="container top">
-  <span class="wm"><b>Ubi</b>cquia<sup>&reg;</sup></span>
+  <a class="wm" href="/" title="Inicio"><b>Ubi</b>cquia<sup>&reg;</sup></a>
   <h1>Presencia municipal · LATAM</h1><span class="sp"></span>
+  <nav class="nav"><a href="/">Inicio</a><a href="/quienes-somos/">Quiénes somos</a><a href="/quienes-somos/#ubicell">Soluciones</a><a class="on" href="/donde-estamos/">Dónde estamos</a></nav>
   <span class="pill" id="kpi"></span>
   <button class="btn" onclick="window.print()">Imprimir / PDF</button>
 </div></header>
@@ -67,6 +81,11 @@ footer .container{display:flex;gap:12px;flex-wrap:wrap}
 <main class="band"><div class="container">
   <div class="grid" id="mural"></div><div class="empty" id="empty" style="display:none">Sin resultados</div>
 </div></main>
+<div class="band next"><div class="container">
+  <p>Detrás de cada despliegue hay un equipo regional que acompaña el proyecto de extremo a extremo.</p>
+  <a class="go" href="/quienes-somos/#equipo">Hablemos de su proyecto</a>
+  <a class="alt" href="/quienes-somos/#ubicell">Ver soluciones</a>
+</div></div>
 <footer class="band band--navy"><div class="container">
   <span id="foot"></span><span>Emblemas de sus respectivas instituciones. Este archivo no implica afiliación.</span>
 </div></footer>

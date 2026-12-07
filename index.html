@@ -38,7 +38,9 @@ pendientes  : reponer QR del kiosco con el dominio definitivo; probar kiosco en 
 intro       : v10 · animación Fourier del wordmark "Ubicquia" (epiciclos, un contorno por
               letra, huecos por evenodd) sobre overlay; al terminar revela el tour del mapa.
               Se salta en kiosk y en reduced-motion. Motor: labelAndTrace + dft.
-flujo       : /  (esta intro)  →  /quienes-somos/  (Ubicquia LATAM)
+flujo       : /  (esta intro)  →  /quienes-somos/  (equipo + soluciones)  →  /donde-estamos/
+              (municipios) → contacto en /quienes-somos/#equipo. v3.2-CL (2026-12-07): header
+              y cierre suman el enlace "Dónde estamos"; motor del mapa sin cambios.
 ═══ -->
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K73HD7MSR4"></script>
@@ -86,6 +88,11 @@ body{font-family:'Lato',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#
 .cta:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(34,176,225,.8),0 5px 18px rgba(0,0,0,.4)}
 .cta svg{width:15px;height:15px}
 @media (prefers-reduced-motion: reduce){.cta{transition:none}}
+.nav{display:flex;align-items:center;gap:8px}
+.cta--ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none}
+.cta--ghost:hover{box-shadow:none;border-color:var(--ubi-blue);background:rgba(34,176,225,.18)}
+.endrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+@media (max-width:520px){.top .cta{padding:8px 12px}.top .cta svg{display:none}}
 
 /* riel de latitud — lo más chileno del mapa: 38 grados de norte a sur */
 .lat{position:fixed;right:clamp(14px,3.2vw,38px);top:50%;transform:translateY(-50%);z-index:5;
@@ -197,9 +204,12 @@ body.kiosk .endwrap{display:none !important}
 
 <div class="top">
   <div class="logo"><b>Ubi</b>cquia<sup>®</sup></div>
-  <a class="cta" href="/quienes-somos/">Quiénes somos
+  <div class="nav">
+    <a class="cta cta--ghost" href="/donde-estamos/">Dónde estamos</a>
+    <a class="cta" href="/quienes-somos/">Quiénes somos
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
+  </div>
 </div>
 
 <div class="totals" id="totals">
@@ -208,9 +218,12 @@ body.kiosk .endwrap{display:none !important}
     <h1 id="tTitle">Chile</h1>
     <div class="endwrap" id="endWrap">
       <div class="lead" id="endLead">Del desierto a la Patagonia, una sola red. Detrás de cada punto hay un equipo que acompaña el proyecto de extremo a extremo.</div>
-      <a class="cta cta--end" href="/quienes-somos/">Conoce al equipo LATAM
+      <div class="endrow">
+        <a class="cta cta--end" href="/quienes-somos/">Conoce al equipo LATAM
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
+        <a class="cta cta--end cta--ghost" href="/donde-estamos/">Dónde estamos</a>
+      </div>
     </div>
   </div>
 </div>
